@@ -1,3 +1,5 @@
+Games and GameSystems are the two fundamental concepts in the Radon engine.
+
 # Games
 A `Game` object represents, unsurprisingly, a single game. Most games implemented on Radon will look pretty much like
 ```
