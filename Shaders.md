@@ -82,5 +82,15 @@ Shader shader = ShaderCompiler.instance()
 **Vertex Ins**  
 `vec3 rn_VertexPosition` - The position, in Scene coordinates, of this vertex
 
-**Uniforms**
-`mat4 rn_Model`
+**Uniforms**  
+`mat4 rn_Model` - The model matrix of this primitive, representing its position and orientation in the Scene
+
+### Camera
+**Uniforms**  
+`mat4 rn_View` - The view matrix of this camera, representing its position and orientation in the Scene
+`mat4 rn_Projection` - The projection matrix of this camera, representing its viewing frustum
+`vec3 rn_CameraEye` - The position, in Scene coordinates, of the eye of this camera
+
+### FilledStroked
+**Vertex Ins**  
+`vec3 rn_VertexColor` - The RGB color of this vertex.
