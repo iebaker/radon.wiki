@@ -64,15 +64,15 @@ Shader myShader = ShaderCompiler.instance().with(myShaderComponents).compile("my
 
 This is discouraged, however, in favor of building a `Shader` in a more granular way, only defining functions such as `main()` in their own file, and using shader components built into **Radon** classes.
 ```
-ShaderComponents customBasicShaderComponents = new ShaderComponents();
-customBasicShaderComponents.addVertexOut(ShaderVariableType.VEC3, "Color");
-customBasicShaderComponents.addVertexShaderBlock(Resource.stringFromFile("basic_vert_main.glsl"));
-customBasicShaderComponents.addFragmentShaderBlock(Resource.stringFromFile("basic_frag_main.glsl"));
+ShaderComponents components = new ShaderComponents();
+components.addVertexOut(ShaderVariableType.VEC3, "Color");
+components.addVertexShaderBlock(Resource.stringFromFile("basic_vert_main.glsl"));
+components.addFragmentShaderBlock(Resource.stringFromFile("basic_frag_main.glsl"));
 
 Shader shader = ShaderCompiler.instance()
     .with(Primitive.provideShaderComponents())
     .with(FilledStroked.provideShaderComponents())
     .with(Camera.provideShaderComponents())
-    .with(customBasicShaderComponents)
-    .compile("my more complex shader");
+    .with(components)
+    .compile("better shader");
 ```
