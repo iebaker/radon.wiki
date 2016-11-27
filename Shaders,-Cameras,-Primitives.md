@@ -19,4 +19,20 @@ void main() {
 }
 ```
 
+### Fragment Shaders
+The output of a _vertex shader_ is the input to its corresponding _fragment shader_. The job of a _fragment shader_ is to determine based on its inputs what color each _fragment_ of the scene is. A _fragment_ can be thought of as a potential pixel. A _fragment_ will become a pixel if it is not occluded by a _fragment_ with a smaller depth value. After the _vertex shader_ determines where on the screen each vertex of a shape (typically a triangle) is, the OpenGL pipeline finds all the pixels which make up that shape. The inputs to the _fragment shader_ are values interpolated trilinearly between those of the vertices which make up the shape. The output of a _fragment shader_ is the color of that fragment. It is an RGBA four-vector. 
+
+In the following _fragment shader_, the interpolated `Color` input is simply used as the output color of the _fragment_.
+```
+in vec3 Color;
+
+out vec4 rn_FragmentColor;
+
+void main() {
+  rn_FragmentColor = vec4(Color, 1);
+}
+```
+
+### Shader Uniforms
+
 ## Cameras
