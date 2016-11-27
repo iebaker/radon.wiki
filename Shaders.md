@@ -78,6 +78,8 @@ Shader shader = ShaderCompiler.instance()
 ```
 
 ## Radon Builtin Shader Components, by Class
+All **Radon** builtin shader components have identifiers prefixed with `rn_` (from _Rn_, the chemical symbol for Radon) in order to not pollute the shader's namespace. It's recommended you avoid this prefix when naming your variables and functions within a shader.
+
 ### Primitive
 **Vertex Ins**  
 `vec3 rn_VertexPosition` - The position, in Scene coordinates, of this vertex
