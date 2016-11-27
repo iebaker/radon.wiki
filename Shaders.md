@@ -32,5 +32,21 @@ void main() {
 ```
 
 ### Shader Uniforms
+`Shader` programs may take in additional information in the form of _uniform_ variables, or _uniforms_. These values do not vary between vertices (hence, they are "uniform"), and are used to represent global information needed this rendering cycle. These values include things such as the thickness and color of distance fog, matrices representing the optics of a camera, or the position of an object in a scene.
 
-## Cameras
+In the following shader, an object is rendered as if filmed through a perspective camera, as opposed to flatly painted onto Clip Space. This is done using three matrices which represent its location in the scene (`rn_Model`), the location of the camera (`rn_View`), and the viewing frustum of the camera (`rn_Projection`). 
+```
+in vec3 rn_VertexPosition;
+in vec3 rn_VertexColor;
+
+in mat4 rn_Model;
+in mat4 rn_View;
+in mat4 rn_Projection;
+
+out vec3 Color;
+
+void main() {
+  Color = rn_VertexColor;
+  gl_Position = rn_Projection * rn_View * rn_Model * vec4(rn_VertexPosition, 1)
+}
+```
