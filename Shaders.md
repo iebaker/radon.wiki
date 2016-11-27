@@ -76,3 +76,11 @@ Shader shader = ShaderCompiler.instance()
     .with(components)
     .compile("better shader");
 ```
+
+## Radon Builtin Shader Components, by Class
+### Primitive
+**Vertex Ins**  
+`vec3 rn_VertexPosition` - The position, in Scene coordinates, of this vertex
+
+**Uniforms**
+`mat4 rn_Model`
