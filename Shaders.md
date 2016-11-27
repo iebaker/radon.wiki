@@ -83,7 +83,7 @@ Shader shader = ShaderCompiler.instance()
 `vec3 rn_VertexPosition` - The position, in Scene coordinates, of this vertex
 
 **Uniforms**  
-`mat4 rn_Model` - The model matrix of this primitive, representing its position and orientation in the Scene
+`mat4 rn_Model` - A matrix representing this primitive's position and orientation in the Scene
 
 ### Camera
 **Uniforms**  
