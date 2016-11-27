@@ -57,7 +57,22 @@ In **Radon**, `Shader` objects are created via an instance of a `ShaderCompiler`
 A shader could be entirely written in a separate file and created using a singleton `ShaderComponents` object
 ```
 ShaderComponents myShaderComponents = new ShaderComponents();
-myShaderComponents.addVertexShaderBlock(Resource.stringFromFile('my_shader.vert'));
-myShaderComponents.addFragmentShaderBlock(Resource.stringFromFile('my_shader.frag'));
-Shader myShader = ShaderCompiler.instance().with(myShaderComponents).compile();
+myShaderComponents.addVertexShaderBlock(Resource.stringFromFile("my_shader.vert"));
+myShaderComponents.addFragmentShaderBlock(Resource.stringFromFile("my_shader.frag"));
+Shader myShader = ShaderCompiler.instance().with(myShaderComponents).compile("my shader");
+```
+
+This is discouraged, however, in favor of building a `Shader` in a more granular way, only defining functions such as `main()` in their own file, and using shader components built into **Radon** classes.
+```
+ShaderComponents customBasicShaderComponents = new ShaderComponents();
+customBasicShaderComponents.addVertexOut(ShaderVariableType.VEC3, "Color");
+customBasicShaderComponents.addVertexShaderBlock(Resource.stringFromFile("basic_vert_main.glsl"));
+customBasicShaderComponents.addFragmentShaderBlock(Resource.stringFromFile("basic_frag_main.glsl"));
+
+Shader shader = ShaderCompiler.instance()
+    .with(Primitive.provideShaderComponents())
+    .with(FilledStroked.provideShaderComponents())
+    .with(Camera.provideShaderComponents())
+    .with(customBasicShaderComponents)
+    .compile("my more complex shader");
 ```
