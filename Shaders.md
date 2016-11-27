@@ -87,8 +87,8 @@ Shader shader = ShaderCompiler.instance()
 
 ### Camera
 **Uniforms**  
-`mat4 rn_View` - A matrix representing the camera's position and orientation in the Scene
-`mat4 rn_Projection` - A matrix representing this camera's viewing frustum
+`mat4 rn_View` - A matrix representing the camera's position and orientation in the Scene  
+`mat4 rn_Projection` - A matrix representing this camera's viewing frustum  
 `vec3 rn_CameraEye` - The position, in Scene coordinates, of the eye of this camera
 
 ### FilledStroked
