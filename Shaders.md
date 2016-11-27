@@ -53,3 +53,11 @@ void main() {
 
 ## Shaders in Radon
 In **Radon**, `Shader` objects are created via an instance of a `ShaderCompiler` from a set of `ShaderComponents` objects. `ShaderComponents` are any of the pieces of an OpenGL `Shader`. These include inputs and oututs to the vertex shader, uniform variables, and blocks of code (typically functions). In addition to manually created `ShaderComponents`, some **Radon** objects also provide `ShaderComponents`. For example, `Primitive` defines the vertex shader input `rn_VertexPosition` as well as the uniform variable `rn_Model`, because these are the minimum necessary pieces to render a set of vertices to the scene. `FilledStroked` provides components necessary for rendering colored shapes. `Camera` provides components necessary for simulating a perspective camera.
+
+A shader could be entirely written in a separate file and created using a singleton `ShaderComponents` object
+```
+ShaderComponents myShaderComponents = new ShaderComponents();
+myShaderComponents.addVertexShaderBlock(Resource.stringFromFile('my_shader.vert'));
+myShaderComponents.addFragmentShaderBlock(Resource.stringFromFile('my_shader.frag'));
+Shader myShader = ShaderCompiler.instance().with(myShaderComponents).compile();
+```
