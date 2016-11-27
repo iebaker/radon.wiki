@@ -4,7 +4,7 @@
 # Contents
 [[Home]]  
 [[Games and GameSystems]]  
-[[Scenes and Entities]]  
+[[Entities and Scenes]]  
 [[Cameras and Primitives]] (coming soon)  
 [[Collisions and Colliders]] (coming soon)  
 [[Game Logic]] (coming soon)  
