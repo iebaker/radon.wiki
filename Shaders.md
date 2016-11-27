@@ -39,9 +39,9 @@ In the following shader, an object is rendered as if filmed through a perspectiv
 in vec3 rn_VertexPosition;
 in vec3 rn_VertexColor;
 
-in mat4 rn_Model;
-in mat4 rn_View;
-in mat4 rn_Projection;
+uniform mat4 rn_Model;
+uniform mat4 rn_View;
+uniform mat4 rn_Projection;
 
 out vec3 Color;
 
