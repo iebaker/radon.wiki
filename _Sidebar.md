@@ -1,5 +1,5 @@
 ![](https://izaak.host/radonlogo3.png)
 
-* [[Home]]  
+* [[Home]]
 * [[Games and GameSystems]]
-* [[Scenes and Entities]]
+* [[Entities and Scenes]]
