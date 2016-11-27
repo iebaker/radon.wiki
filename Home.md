@@ -5,7 +5,7 @@
 [[Home]]  
 [[Games and GameSystems]]  
 [[Entities and Scenes]]  
-[[Cameras and Primitives]] (coming soon)  
+[[Shaders, Cameras, Primitives]]
 [[Collisions and Colliders]] (coming soon)  
 [[Game Logic]] (coming soon)  
 
