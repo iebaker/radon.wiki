@@ -56,6 +56,7 @@ In **Radon**, `Shader` objects are constructed from special Java classes with th
 
 Methods of a _provider class_ can be annotated with `@ShaderUniform`, `@VertexShaderBlock`, `@FragmentShaderBlock` to add `uniform` variables and blocks of code (such as functions) to the generated GLSL shader. An example of this is probably most useful. In the following Java code, a `Shader` is compiled from some **Radon** builtin _provider classes_, as well as a custom _provider class_ to add main methods and a single vertex output variable. 
 
+### Example `BasicShaderComponents.java`
 ```
 @ProvidesShaderComponents
 @VertexShaderOutput(type = ShaderVariableType.VEC3, identifier = "Color")
@@ -68,6 +69,19 @@ public class BasicShaderComponents {
     @FragmentShaderBlock
     public static String getFragmentShaderMain() {
         return Resource.stringFromFile("basic_frag_main.glsl");
+    }
+}
+```
+
+### Example `ShaderBuilderSystem.java`
+```
+public class ShaderBuilderSystem implements GameSystem {
+    @Override
+    public void initialize() {
+        Shader shader = ShaderCompiler.instance()
+            .with(Primitive.class).with(FilledStroked.class)
+            .with(Camera.class).with(BasicShaderComponents.class)
+            .compile("basic");
     }
 }
 ```
