@@ -1,7 +1,7 @@
 ## Shaders
 
 
-A shader is an OpenGL concept, not a **Radon** concept. A shader is a program which turns vertex data into colored pixels on the screen; a process known as _rendering_. The word _shader_ should be thought of in the artistic sense, as in a program which _shades in_ an image. A `Shader` minimally has two parts, which are supported in **Radon**, though the OpenGL API allows for a few more exotic shading options which I won't go over here. The two basic parts of a shader program are the **vertex shader** and **fragment shader**.
+A shader is an OpenGL concept, not a **Radon** concept. A shader is a program which turns vertex data into colored pixels on the screen; a process known as _rendering_. The word _shader_ should be thought of in the artistic sense, as in a program which _shades in_ an image. A shader minimally has two parts, which are supported in **Radon**, though the OpenGL API allows for a few more exotic shading options which I won't go over here. The two basic parts of a shader program are the **vertex shader** and **fragment shader**.
 
 ### Vertex Shaders
 The job of the vertex shader is to map vertices to positions on the screen, and to send information about the properties of each vertex along to the fragment shader. 3D objects renderable by OpenGL can be thought of as series of vertices, each vertex of which has a set of attributes, such as its position and color, which fully define it. The inputs to a vertex shader are thus the properties of the vertex it is currently operating on. The outputs of a vertex shader are passed on to the fragment shader.
