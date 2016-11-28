@@ -89,19 +89,19 @@ public class ShaderBuilderSystem implements GameSystem {
 ## Radon Builtin Shader Components, by Class
 All **Radon** builtin shader components have identifiers prefixed with `rn_` (from _Rn_, the chemical symbol for Radon) in order to not pollute the shader's namespace. It's recommended you avoid this prefix when naming your variables and functions within a shader.
 
-### Primitive
+### `Primitive`
 **Vertex Ins**  
 `vec3 rn_VertexPosition` - The position, in Scene coordinates, of this vertex
 
 **Uniforms**  
 `mat4 rn_Model` - A matrix representing this primitive's position and orientation in the Scene
 
-### Camera
+### `Camera`
 **Uniforms**  
 `mat4 rn_View` - A matrix representing the camera's position and orientation in the Scene  
 `mat4 rn_Projection` - A matrix representing this camera's viewing frustum  
 `vec3 rn_CameraEye` - The position, in Scene coordinates, of the eye of this camera
 
-### FilledStroked
+### `FilledStroked`
 **Vertex Ins**  
 `vec3 rn_VertexColor` - The RGB color of this vertex.
