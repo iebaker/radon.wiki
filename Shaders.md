@@ -1,10 +1,12 @@
 ## Shaders
-A `Shader` is an OpenGL concept, not a **Radon** concept. A `Shader` is a program which turns vertex data into colored pixels on the screen; a process known as _rendering_. The word _shader_ should be thought of in the artistic sense, as in a program which _shades in_ an image. A `Shader` minimally has two parts, which are supported in **Radon**, though the OpenGL API allows for a few more exotic shading options which I won't go over here. The two basic parts of a `Shader` program are the _vertex shader_ and _fragment shader_.
+
+
+A shader is an OpenGL concept, not a **Radon** concept. A shader is a program which turns vertex data into colored pixels on the screen; a process known as _rendering_. The word _shader_ should be thought of in the artistic sense, as in a program which _shades in_ an image. A `Shader` minimally has two parts, which are supported in **Radon**, though the OpenGL API allows for a few more exotic shading options which I won't go over here. The two basic parts of a shader program are the **vertex shader** and **fragment shader**.
 
 ### Vertex Shaders
-The job of the vertex shader is to map vertices to positions on the screen, and to send information about the properties of each vertex along to the _fragment shader_. 3D objects renderable by OpenGL can be thought of as series of vertices, each vertex of which has a set of attributes, such as its position and color, which fully define it. The inputs to a _vertex shader_ are thus the properties of the vertex it is currently operating on. The outputs of a _vertex shader_ are passed on to the _fragment shader_.
+The job of the vertex shader is to map vertices to positions on the screen, and to send information about the properties of each vertex along to the fragment shader. 3D objects renderable by OpenGL can be thought of as series of vertices, each vertex of which has a set of attributes, such as its position and color, which fully define it. The inputs to a vertex shader are thus the properties of the vertex it is currently operating on. The outputs of a vertex shader are passed on to the fragment shader.
 
-In the following _vertex shader_, vertices passed in will have both a position and color (both three-vectors). The color attribute is passed through to the _fragment shader_, and the position is used to compute the value of `gl_Position`, an OpenGL internal variable which represents the position of this vertex in Clip Space. Clip Space can largely be thought of as a position on the screen, where the lower left corner is (-1, -1) and upper right (1, 1). Clip Space coordinates are four-vectors. The `x` and `y` coordinates are the position on the screen, the `z` coordinate is the distance from the camera eye (used so that near objects occlude far objects), and the `w` coordinate must be 1 for mathematical reasons.
+In the following vertex shader, vertices passed in will have both a position and color (both three-vectors). The color attribute is passed through to the fragment shader, and the position is used to compute the value of `gl_Position`, an OpenGL internal variable which represents the position of this vertex in Clip Space. Clip Space can largely be thought of as a position on the screen, where the lower left corner is (-1, -1) and upper right (1, 1). Clip Space coordinates are four-vectors. The `x` and `y` coordinates are the position on the screen, the `z` coordinate is the distance from the camera eye (used so that near objects occlude far objects), and the `w` coordinate must be 1 for mathematical reasons.
 ```
 in vec3 rn_VertexPosition;
 in vec3 rn_VertexColor;
@@ -18,9 +20,9 @@ void main() {
 ```
 
 ### Fragment Shaders
-The output of a _vertex shader_ is the input to its corresponding _fragment shader_. The job of a _fragment shader_ is to determine based on its inputs what color each _fragment_ of the scene is. A _fragment_ can be thought of as a potential pixel. A _fragment_ will become a pixel if it is not occluded by a _fragment_ with a smaller depth value. After the _vertex shader_ determines where on the screen each vertex of a shape (typically a triangle) is, the OpenGL pipeline finds all the fragments which make up that shape, and runs them through the _fragment shader_. The inputs to the _fragment shader_ are values interpolated trilinearly between those of the vertices which make up the shape. The output of a _fragment shader_ is the color of that fragment. It is an RGBA four-vector. 
+The output of a vertex shader is the input to its corresponding fragment shader. The job of a fragment shader is to determine based on its inputs what color each **fragment** of the scene is. A fragment can be thought of as a potential pixel. A fragment will become a pixel if it is not occluded by a fragment with a smaller depth value. After the vertex shader determines where on the screen each vertex of a shape (typically a triangle) is, the OpenGL pipeline finds all the fragments which make up that shape, and runs them through the fragment shader. The inputs to the fragment shader are values interpolated trilinearly between those of the vertices which make up the shape. The output of a fragment shader is the color of that fragment. It is an RGBA four-vector. 
 
-In the following _fragment shader_, the interpolated `Color` input is simply used as the output color of the _fragment_.
+In the following fragment shader, the interpolated `Color` input is simply used as the output color of the fragment.
 ```
 in vec3 Color;
 
@@ -32,7 +34,7 @@ void main() {
 ```
 
 ### Shader Uniforms
-`Shader` programs may take in additional information in the form of _uniform_ variables, or _uniforms_. These values do not vary between vertices (hence, they are "uniform"), and are used to represent global information needed this rendering cycle. These values include things such as the thickness and color of distance fog, matrices representing the optics of a camera, or the position of an object in a scene.
+Shader programs may take in additional information in the form of uniform variables, or **uniforms**. These values do not vary between vertices (hence, they are "uniform"), and are used to represent global information needed this rendering cycle. These values include things such as the thickness and color of distance fog, matrices representing the optics of a camera, or the position of an object in a scene.
 
 In the following shader, an object is rendered as if filmed through a perspective camera, as opposed to flatly painted onto Clip Space. This is done using three matrices which represent its location in the scene (`rn_Model`), the location of the camera (`rn_View`), and the viewing frustum of the camera (`rn_Projection`). 
 ```
