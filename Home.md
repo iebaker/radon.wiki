@@ -7,8 +7,6 @@
 3. [[Entities and Scenes]]
 4. [[Shaders]]
 5. [[Cameras]]
-6. [[Collisions and Colliders]] (coming soon)
-7. [[Game Logic]] (coming soon)
 
 # Why Build Radon?
 There are already plenty of awesome game engines out there, so why make my own? With **Radon** I definitely don't intend to compete with any existing enterprise or hobbyist game engines; this project is mostly for my own education and curiosity.
