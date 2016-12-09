@@ -8,7 +8,7 @@
 4. [[Shaders]]
 5. [[Cameras]]
 
-# Why Build Radon?
+# Why Radon?
 There are already plenty of awesome game engines out there, so why make my own? With **Radon** I definitely don't intend to compete with any existing enterprise or hobbyist game engines; this project is mostly for my own education and curiosity.
 
 It's also is not my first game engine, but it will hopefully be the first that I'm comfortable with from a portfolio standpoint, as well as the first one I've written outside the time-crunch of an academic context. The **Radon** codebase began as a standalone 3D game project last Fall which -- after a few months of development during my commute to and from work -- largely collected dust until recently. **Radon** takes shape its from a significant rewrite of the initial game-specific code.
