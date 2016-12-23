@@ -40,3 +40,34 @@ class SimpleGameSystem implements GameSystem {
     }
 }
 ```
+
+# Channels
+GameSystems must be able to communicate with each other, and this is accomplished via Channels. A Channel is identified by a String which is its name, and each Channel can transmit objects of a certain type. A Channel can be published to, or subscribed to by any GameSystem. Channels must be acquired with `Channel.request()`. If a channel does not exist with a requested name, it is created when `request` is called; if a channel already exists with that name, the already existing Channel is returned. A common use case for Channel objects is passing references from one GameSystem to another.
+
+```
+class FooCreatorSystem implements GameSystem {
+    private Foo foo;
+ 
+    @Override
+    public void initialize() {
+        foo = new Foo();
+        Channel<Foo> fooChannel = Channel.request(Foo.class, "foo");
+        fooChannel.publish(foo);
+    }
+}
+```
+```
+class FooManipulatorSystem implements GameSystem {
+    private Foo foo;
+
+    @Override
+    public void initialize() {
+        Channel.request(Foo.class, "foo").subscribe(foo -> this.foo = foo);
+    }
+   
+    @Override
+    public void update(float seconds) {
+        foo.frobnicate();
+    }
+}
+```
