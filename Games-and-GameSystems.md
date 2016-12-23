@@ -18,9 +18,9 @@ class FooGameApplication {
 ```
 
 # GameSystems
-Most of the logic in a `Game` is controlled via a set of `GameSystem` objects. A `GameSystem` receives calls from its parent `Game` once per frame, and also on input events from the keyboard and mouse. `GameSystem` by itself is an interface and, while you could implement every input method, Radon comes with a `DefaultGameSystem` implementation in which all methods are no-ops. This way only those methods necessary for a specific `GameSystem` need to be implemented by classes which extend `DefaultGameSystem`
-```
-class SimpleGameSystem extends DefaultGameSystem {
+Most of the logic in a `Game` is controlled via a set of `GameSystem` objects. A `GameSystem` receives calls from its parent `Game` once per frame, and also on input events from the keyboard and mouse. 
+
+class SimpleGameSystem implements GameSystem {
     @Override
     public void update(float seconds) {
         System.out.format("%f seconds have elapsed since the previous tick%n", seconds);
@@ -31,6 +31,11 @@ class SimpleGameSystem extends DefaultGameSystem {
         if (key == GLFW_KEY_A) {
             System.out.println("The 'a' key was pressed.");
         }
+    }
+
+    @Override
+    public void onMouseMove(Vector2f delta) {
+        System.out.println("The mouse was moved!");
     }
 }
 ```
