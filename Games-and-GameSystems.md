@@ -20,6 +20,7 @@ class FooGameApplication {
 # GameSystems
 Most of the logic in a `Game` is controlled via a set of `GameSystem` objects. A `GameSystem` receives calls from its parent `Game` once per frame, and also on input events from the keyboard and mouse. 
 
+```
 class SimpleGameSystem implements GameSystem {
     @Override
     public void update(float seconds) {
