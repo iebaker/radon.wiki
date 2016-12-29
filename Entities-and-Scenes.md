@@ -1,3 +1,11 @@
+## Scenes
+A `Scene` is a single environment, such as a room or hallway (though Scenes may also be exterior enviornments, they are more difficult to conceptualize this way). A `Scene` contains things like lights and physical objects, and has some global properties like the direction and strength of gravitation.
+
+Like most classes in `xyz.izaak.radon.world`, you should create `Scene` instances with Scene's `Builder` class
+```
+Scene myScene = Scene.builder().gravity(new Vector3f(0f, -10f, 0f)).build();
+```
+
 ## Entities
 An `Entity` is a representation of anything which inhabits the world of a `Game`. An `Entity` is something like the player, an enemy, a bullet, or a wall. An `Entity` needs to support being viewed in three different ways
 
@@ -7,5 +15,10 @@ An `Entity` is a representation of anything which inhabits the world of a `Game`
 
 These views are often related, but with varying levels of detail. An `Entity` may be rendered as a complex shape, but collided with as a simpler one, and contain multiple logical connections/respnses related to things such as keyboard input, or a set of hitboxes being triggered.
 
-## Scenes
-A `Scene` is a collection of `Entity` objects, and some global properties such as gravity or distance fog.
+Entities are also created with their `Builder` class. In this example, we create a blank entity with some physical properties.
+```
+Entity myEntity = Entity.builder().mass(2.5f).restitution(0.8f).build();
+```
+
+### View 1: Drawing 
+Entities can contain `Mesh` objects, which allow an Entity to be drawn to the screen. A `Mesh` comprises a `Geometry`, which describes its shape, as well as a `Material` which describes the manner in which the Mesh will be shaded (drawn) onto the screen. 
