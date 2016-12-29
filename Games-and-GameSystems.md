@@ -71,3 +71,5 @@ class FooManipulatorSystem implements GameSystem {
     }
 }
 ```
+
+**NOTE:** There are two modes of Channel communication, flowing and queued. In flowing mode, messages published to a channel are immediately sent on to subscribers. In queued mode, messages are added to a Channel's queue, and are only sent to subscribers once flowing mode has been reactivated. The Channel mode is global, affecting all Channels, and can be switched between by calling `Channel.stopAll()` and `Channel.flowAll()`. The primary usage of this is that just before triggering each GameSystem's `initialize` method, Channels are set to queued communication. After each GameSystem has initialized, Channels are set back to flowing communication. This is to make sure any Channel subscription created during an `initialize` receives any message published during an `initialize`, regardless of the order in which those two events occur.
