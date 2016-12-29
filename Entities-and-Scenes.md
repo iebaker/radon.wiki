@@ -25,7 +25,12 @@ Entities can contain `Mesh` objects, which allow an Entity to be drawn to the sc
 
 This entity will be rendered as a red sphere with a white wireframe.
 ```
-Mesh sphereMesh = new Mesh(new PolarSphereGeometry(15, 15), new SolidColorMaterial(Points.RED));
-Mesh wireframeMesh = new Mesh(new PolarSphereOutlineGeometry(15, 15), new SolidColorMaterial(Points.WHITE));
+Geometry sphereGeometry = new PolarSphereGeometry(15, 15);
+Material redMaterial = new SolidColorMaterial(Points.RED);
+Mesh sphereMesh = new Mesh(sphereGeometry, redMaterial);
+
+Geometry wireframeGeometry = new PolarSphereOutlineGeometry(15, 15);
+Material whiteMaterial = new SolidColorMaterial(Points.WHITE);
+Mesh wireframeMesh = new Mesh(wireframeGeometry, whiteMaterial);
 myEntity.addMeshes(sphereMesh, wireframeMesh);
 ```
