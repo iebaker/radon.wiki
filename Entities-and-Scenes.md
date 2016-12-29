@@ -21,4 +21,11 @@ Entity myEntity = Entity.builder().mass(2.5f).restitution(0.8f).build();
 ```
 
 ### View 1: Drawing 
-Entities can contain `Mesh` objects, which allow an Entity to be drawn to the screen. A `Mesh` comprises a `Geometry`, which describes its shape, as well as a `Material` which describes the manner in which the Mesh will be shaded (drawn) onto the screen. 
+Entities can contain `Mesh` objects, which allow an Entity to be drawn to the screen. A `Mesh` comprises a `Geometry`, which describes its shape, as well as a `Material` which describes the manner in which the Mesh will be shaded (drawn) onto the screen. Radon implements a variety of Geometries in `xyz.izaak.radon.mesh.geometry`, and a variety of Materials in `xyz.izaak.radon.mesh.material`. 
+
+This entity will be rendered as a red sphere with a white wireframe.
+```
+Mesh sphereMesh = new Mesh(new PolarSphereGeometry(15, 15), new SolidColorMaterial(Points.RED));
+Mesh wireframeMesh = new Mesh(new PolarSphereOutlineGeometry(15, 15), new SolidColorMaterial(Points.WHITE));
+myEntity.addMeshes(sphereMesh, wireframeMesh);
+```
