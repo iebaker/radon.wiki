@@ -10,17 +10,17 @@ A Radon Scene can be constructed manually using methods from the `Scene` class i
       <rn:Camera name="camera" />
     </rn:Node>
     <rn:Node name="floor">
-      <rn:Mesh name="floorFill">
+      <rn:Mesh name="floor-fill">
         <rn:QuadGeometry />
         <rn:SolidColorMaterial colorR=0.5 colorG=0.5 colorB=0.5 />
       </rn:Mesh>
     </rn:Node>
     <rn:Node name="ball">
-      <rn:Mesh name="ballFill">
+      <rn:Mesh name="ball-fill">
         <rn:PolarSphereGeometry latitudeLines=20 longitudeLines=20 />
         <rn:SolidColorMaterial colorR=1 colorG=0 colorB=0 />
       </rn:Mesh>
-      <rn:Mesh name="ballWireframe">
+      <rn:Mesh name="ball-wireframe">
         <rn:PolarSphereWireframeGeometry latitudeLines=20 longitudeLines=20 />
         <rn:SolidColorMaterial colorR=1 colorG=1 colorB=1 />
       </rn:Mesh>
@@ -48,5 +48,31 @@ class MyGameSystem implements GameSystem {
   public void update(float seconds) {
     camera.capture();
   }
+}
+```
+
+Of course, if you run this, you might notice things don't look quite right. That's because the scene has yet to be _staged_. A Staging is a set of transformations to apply to Nodes within the scene to move them into their proper size and orientation. Let's make the floor bigger (10 x 10), place the ball away from the origin, and move the player back a bit.
+
+Stagings are described using `RNSL`, which is the **R**ado**n** **S**taging **L**anguage. Create a new file `my_staging.rnsl` and save it in `resources`
+
+```css
+root:player {
+  translate 5 5 5;
+}
+
+root:floor:floor-fill {
+  scale 10 10 1;
+}
+
+root:ball {
+  translate -5 -5 5;
+}
+
+root:ball:ball-fill {
+  scale 0.2;
+}
+
+root:ball:ball-outline {
+  scale 0.2;
 }
 ```
