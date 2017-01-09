@@ -114,6 +114,8 @@ class MyGameApplication {
 }
 ```
 
+The full code for the MyGameSystem class should look like
+
 ```java
 class MyGameSystem implements GameSystem {
   private Scene myScene;
