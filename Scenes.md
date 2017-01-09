@@ -85,10 +85,28 @@ Staging myStaging = myStagingLoader.loadStaging();
 myScene.stage(myStaging);
 ```
 
-Now, in order to make the Scene interactive, we need to wrap some of the nodes in Entity objects. An Entity object attaches behavior to a Scene node, such as response to inputs and outputs, and physical simulation. We'll give the player a `Player` entity, and the ball and floor each a `PhysicsObject`.
+Now, in order to make the Scene interactive, we need to wrap some of the nodes in Entity objects. An Entity object attaches behavior to a Scene node, such as response to inputs and outputs, and physical simulation. We'll give the player a `Player` entity, and the ball and floor each a `PhysicsObject`. The two Physics Objects will need some additional information so that they can be accurately simulated.
 
 ```java
 PhysicsObject floorObject = new PhysicsObject(myScene.getNode("root:floor"));
-PhysicsObject ballEntity = new PhysicsObject(myScene.getNode("root:ball"));
+floorObject.setCollisionShape(new StaticPlaneShape(Points.__Z, 0.0f));
+
+PhysicsObject ballObject = new PhysicsObject(myScene.getNode("root:ball"));
+ballObject.setMass(2.5f);
+ballObject.setCollisionShape(new SphereShape(0.2f));
+
 Player player = new Player(myScene.getNode("root:player"));
+```
+
+In order to actually send input events for physical calculations and user input along to these entities, you'll need to add two Radon game systems, a `PhysicsSystem` and a `PlayerControlSystem`. These systems will also register three channels for communication, which you'll have to publish your objects to in order that they be manipulated by these systems.
+
+```java
+Channel<Scene> physicsSceneChannel = Channel.request(Scene.class, PhysicsSystem.SCENE_CHANNEL);
+Channel<PhysicsObject> physicsObjectChannel = Channel.request(PhysicsObject.class, PhysicsSystem.OBJECTS_CHANNEL);
+Channel<Player> playerChannel = Channel.request(Player.class, PlayerControlSystem.PLAYER_CHANNEL);
+
+physicsSceneChannel.publish(myScene);
+physicsObjectChannel.publish(ballObject);
+physicsObjectChannel.publish(floorObject);
+playerChannel.publish(player);
 ```
