@@ -100,15 +100,48 @@ Player player = new Player(myScene.getNode("root:player"));
 
 In order to actually send input events for physical calculations and user input along to these entities, you'll need to add two Radon game systems, a `PhysicsSystem` and a `PlayerControlSystem`. These systems will also register three channels for communication, which you'll have to publish your objects to in order that they be manipulated by these systems.
 
+The full code for the game application class should look like
+
 ```java
-Game myGame = new Game("My Game", 800, 600, Points.BLACK);
-myGame.addGameSystem(new PhysicsSystem());
-myGame.addGameSystem(new PlayerControlSystem());
-myGame.addGameSystem(new MyGameSystem());
-myGame.run();
+class MyGameApplication {
+  public static void main(String[] args) {
+    Game myGame = new Game("My Game", 800, 600, Points.BLACK);
+    myGame.addGameSystem(new PhysicsSystem());
+    myGame.addGameSystem(new PlayerControlSystem());
+    myGame.addGameSystem(new MyGameSystem());
+    myGame.run();
+  }
+}
 ```
 
 ```java
+class MyGameSystem implements GameSystem {
+  private Scene myScene;
+  private Camera camera;
+
+  @Override
+  public void initialize() {
+    XmlSceneLoader mySceneLoader = new XmlSceneLoader('my_scene.xml');
+    myScene = mySceneLoader.loadScene();
+
+    StagingLoader myStagingLoader = new RnslStagingLoader('my_staging.rnsl');
+    Staging myStaging = myStagingLoader.loadStaging();
+    myScene.stage(myStaging);
+
+    Channel.request(Scene.class, PhysicsSystem.SCENE_CHANNEL).publish(myScene);
+    Channel.request(PhysicsObject.class, PhysicsSystem.OBJECTS_CHANNEL).publish(ballObject);
+    Channel.request(PhysicsObject.class, PhysicsSystem.OBJECTS_CHANNEL).publish(floorObject);
+    Channel.request(Player.class, PlayerControlSystem.PLAYER_CHANNEL).publish(player);
+
+    camera = (Camera) myScene.getNode("root:player:camera");
+  }
+
+  @Override
+  public void update(float seconds) {
+    camera.capture();
+  }
+}
+
 Channel<Scene> physicsSceneChannel = 
   Channel.request(Scene.class, PhysicsSystem.SCENE_CHANNEL);
 Channel<PhysicsObject> physicsObjectChannel = 
