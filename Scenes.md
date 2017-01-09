@@ -76,3 +76,11 @@ root:ball:ball-outline {
   scale 0.2;
 }
 ```
+
+You can load the Staging and apply it to the Scene using the `RnslStagingLoader` class
+
+```java
+StagingLoader myStagingLoader = new RnslStagingLoader('my_staging.rnsl')
+Staging myStaging = myStagingLoader.loadStaging();
+myScene.stage(myStaging);
+```
