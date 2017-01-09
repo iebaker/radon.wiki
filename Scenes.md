@@ -28,7 +28,7 @@ A Radon Scene can be constructed manually using methods from the `Scene` class i
   </rn:Node>
 </rn:Scene>
 ```
-A Scene is composed of Nodes. Nodes can either be single scene elements, like an `rn:Mesh` or `rn:Camera`, in which case they are referred to as _leaf nodes_, or simply _leaves_. Nodes can also contain other nodes, like the default `rn:Node`. Notice that even though the `rn:Mesh` elements contain other XML elements, they are still leaves as they don't contain any other node-type elements (geometries and materials are not parts of a scene).
+A Scene is composed of Nodes. Nodes can either be single scene elements, like an `rn:Mesh` or `rn:Camera`, in which case they are referred to as _leaf nodes_, or simply _leaves_. Nodes can also contain other nodes, like the default `rn:Node`. Notice that even though the `rn:Mesh` elements contain other XML elements, they are still leaves as they don't contain any other node-type elements (geometries and materials do not make sense as standalone parts of a scene).
 
 Nodes group together scene elements so that they can be transformed as a group, or controlled by an Entity. In order to actually load this scene and view it with Radon, you'll need to use an `XmlSceneLoader` object
 
