@@ -84,3 +84,11 @@ StagingLoader myStagingLoader = new RnslStagingLoader('my_staging.rnsl')
 Staging myStaging = myStagingLoader.loadStaging();
 myScene.stage(myStaging);
 ```
+
+Now, in order to make the Scene interactive, we need to wrap some of the nodes in Entity objects. An Entity object attaches behavior to a Scene node, such as response to inputs and outputs, and physical simulation. We'll give the player a `Player` entity, and the ball and floor each a `PhysicsObject`.
+
+```java
+PhysicsObject floorObject = new PhysicsObject(myScene.getNode("root:floor"));
+PhysicsObject ballEntity = new PhysicsObject(myScene.getNode("root:ball"));
+Player player = new Player(myScene.getNode("root:player"));
+```
