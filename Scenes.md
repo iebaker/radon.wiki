@@ -32,26 +32,7 @@ A Scene is composed of Nodes. Nodes can either be single scene elements, like an
 
 Nodes group together scene elements so that they can be transformed as a group, or controlled by an Entity. In order to actually load this scene and view it with Radon, you'll need to use an `XmlSceneLoader` object
 
-```java
-class MyGameSystem implements GameSystem {
-  private Scene myScene;
-  private Camera camera;
-
-  @Override
-  public void initialize() {
-    XmlSceneLoader mySceneLoader = new XmlSceneLoader('my_scene.xml');
-    myScene = mySceneLoader.loadScene();
-    camera = (Camera) myScene.getNode("root:player:camera");
-  }
-
-  @Override
-  public void update(float seconds) {
-    camera.capture();
-  }
-}
-```
-
-Of course, if you run this, you might notice things don't look quite right. That's because the scene has yet to be _staged_. A Staging is a set of transformations to apply to Nodes within the scene to move them into their proper size and orientation. Let's make the floor bigger (10 x 10), place the ball away from the origin, and move the player back a bit.
+The Scene XML only declares the hierarchy of object groupings within the scene, not their positions and sizes. A Staging is a set of transformations to apply to Nodes within the scene to move them into their proper size and orientation. 
 
 Stagings are described using `RNSL`, which is the **R**ado**n** **S**taging **L**anguage. Create a new file `my_staging.rnsl` and save it in `resources`
 
@@ -79,24 +60,7 @@ root:ball:ball-outline {
 
 You can load the Staging and apply it to the Scene using the `RnslStagingLoader` class
 
-```java
-StagingLoader myStagingLoader = new RnslStagingLoader('my_staging.rnsl')
-Staging myStaging = myStagingLoader.loadStaging();
-myScene.stage(myStaging);
-```
-
 Now, in order to make the Scene interactive, we need to wrap some of the nodes in Entity objects. An Entity object attaches behavior to a Scene node, such as response to inputs and outputs, and physical simulation. We'll give the player a `Player` entity, and the ball and floor each a `PhysicsObject`. The two Physics Objects will need some additional information so that they can be accurately simulated.
-
-```java
-PhysicsObject floorObject = new PhysicsObject(myScene.getNode("root:floor"));
-floorObject.setCollisionShape(new StaticPlaneShape(Points.__Z, 0.0f));
-
-PhysicsObject ballObject = new PhysicsObject(myScene.getNode("root:ball"));
-ballObject.setMass(2.5f);
-ballObject.setCollisionShape(new SphereShape(0.2f));
-
-Player player = new Player(myScene.getNode("root:player"));
-```
 
 In order to actually send input events for physical calculations and user input along to these entities, you'll need to add two Radon game systems, a `PhysicsSystem` and a `PlayerControlSystem`. These systems will also register three channels for communication, which you'll have to publish your objects to in order that they be manipulated by these systems.
 
@@ -129,6 +93,15 @@ class MyGameSystem implements GameSystem {
     StagingLoader myStagingLoader = new RnslStagingLoader('my_staging.rnsl');
     Staging myStaging = myStagingLoader.loadStaging();
     myScene.stage(myStaging);
+
+    PhysicsObject floorObject = new PhysicsObject(myScene.getNode("root:floor"));
+    floorObject.setCollisionShape(new StaticPlaneShape(Points.__Z, 0.0f));
+
+    PhysicsObject ballObject = new PhysicsObject(myScene.getNode("root:ball"));
+    ballObject.setMass(2.5f);
+    ballObject.setCollisionShape(new SphereShape(0.2f));
+
+    Player player = new Player(myScene.getNode("root:player"));
 
     Channel.request(Scene.class, PhysicsSystem.SCENE_CHANNEL).publish(myScene);
     Channel.request(PhysicsObject.class, PhysicsSystem.OBJECTS_CHANNEL).publish(ballObject);
