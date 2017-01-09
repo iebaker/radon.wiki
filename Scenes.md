@@ -1,6 +1,6 @@
 A Scene is a collection of various elements which are grouped together for rendering and physical calculations.
 
-## Specification
+## XML Scene Specification
 A Radon Scene can be constructed manually using methods from the `Scene` class itself, but it's faster and more reproducible to specify a Scene using XML to be parsed and converted using the Radon `XmlSceneLoader` class. Let's make a simple scene with a player and a red ball. Create a file `my_scene.xml` in `resources`
 
 ```xml
@@ -32,6 +32,7 @@ A Scene is composed of Nodes. Nodes can either be single scene elements, like an
 
 Nodes group together scene elements so that they can be transformed as a group, or controlled by an Entity. In order to actually load this scene and view it with Radon, you'll need to use an `XmlSceneLoader` object
 
+## Staging
 The Scene XML only declares the hierarchy of object groupings within the scene, not their positions and sizes. A Staging is a set of transformations to apply to Nodes within the scene to move them into their proper size and orientation. 
 
 Stagings are described using `RNSL`, which is the **R**ado**n** **S**taging **L**anguage. Create a new file `my_staging.rnsl` and save it in `resources`
@@ -60,10 +61,12 @@ root:ball:ball-outline {
 
 You can load the Staging and apply it to the Scene using the `RnslStagingLoader` class
 
+## Entities
 Now, in order to make the Scene interactive, we need to wrap some of the nodes in Entity objects. An Entity object attaches behavior to a Scene node, such as response to inputs and outputs, and physical simulation. We'll give the player a `Player` entity, and the ball and floor each a `PhysicsObject`. The two Physics Objects will need some additional information so that they can be accurately simulated.
 
 In order to actually send input events for physical calculations and user input along to these entities, you'll need to add two Radon game systems, a `PhysicsSystem` and a `PlayerControlSystem`. These systems will also register three channels for communication, which you'll have to publish your objects to in order that they be manipulated by these systems.
 
+## Putting it Together
 The full code for the game application class should look like
 
 ```java
