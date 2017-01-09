@@ -141,16 +141,4 @@ class MyGameSystem implements GameSystem {
     camera.capture();
   }
 }
-
-Channel<Scene> physicsSceneChannel = 
-  Channel.request(Scene.class, PhysicsSystem.SCENE_CHANNEL);
-Channel<PhysicsObject> physicsObjectChannel = 
-  Channel.request(PhysicsObject.class, PhysicsSystem.OBJECTS_CHANNEL);
-Channel<Player> playerChannel = 
-  Channel.request(Player.class, PlayerControlSystem.PLAYER_CHANNEL);
-
-physicsSceneChannel.publish(myScene);
-physicsObjectChannel.publish(ballObject);
-physicsObjectChannel.publish(floorObject);
-playerChannel.publish(player);
 ```
