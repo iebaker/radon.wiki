@@ -101,9 +101,12 @@ Player player = new Player(myScene.getNode("root:player"));
 In order to actually send input events for physical calculations and user input along to these entities, you'll need to add two Radon game systems, a `PhysicsSystem` and a `PlayerControlSystem`. These systems will also register three channels for communication, which you'll have to publish your objects to in order that they be manipulated by these systems.
 
 ```java
-Channel<Scene> physicsSceneChannel = Channel.request(Scene.class, PhysicsSystem.SCENE_CHANNEL);
-Channel<PhysicsObject> physicsObjectChannel = Channel.request(PhysicsObject.class, PhysicsSystem.OBJECTS_CHANNEL);
-Channel<Player> playerChannel = Channel.request(Player.class, PlayerControlSystem.PLAYER_CHANNEL);
+Channel<Scene> physicsSceneChannel = 
+  Channel.request(Scene.class, PhysicsSystem.SCENE_CHANNEL);
+Channel<PhysicsObject> physicsObjectChannel = 
+  Channel.request(PhysicsObject.class, PhysicsSystem.OBJECTS_CHANNEL);
+Channel<Player> playerChannel = 
+  Channel.request(Player.class, PlayerControlSystem.PLAYER_CHANNEL);
 
 physicsSceneChannel.publish(myScene);
 physicsObjectChannel.publish(ballObject);
