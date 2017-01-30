@@ -16,3 +16,12 @@ public class SimpleSceneBuilderSystem extends GameSystem {
     }
 }
 ```
+
+For any large or complex scene this could get very tedious. Instead Scenes can be loaded from external resources by implementing the `SceneLoader` interface. 
+```java
+public interface SceneLoader {
+    Scene newInstance();
+}
+```
+
+Radon provides an implementation called `XmlSceneLoader` which is designed to flexibly import the scene graph 
